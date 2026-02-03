@@ -1,0 +1,35 @@
+﻿@model AlumnoDatos
+
+@if(Model != null)
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Email</th>
+                <th>Imagen</th>
+                <th>Actividad</th>
+                <th>Capitan</th>
+                <th>Fecha</th>
+                <th>Master</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>@Model.Alum.Nombre</td>
+                <td>@Model.Alum.Apellidos</td>
+                <td>@Model.Alum.Email</td>
+                <td>@Model.Alum.Imagen</td>
+                <td>@Model.Actividad</td>
+                <td>@Model.Capitan</td>
+                <td>@Model.Fecha</td>
+                <td>@Model.Master</td>
+            </tr>
+
+        </tbody>
+    </table>
+}
+
+<a asp-controller="alumnos" asp-action="index" class="btn btn-info">Back Home</a>

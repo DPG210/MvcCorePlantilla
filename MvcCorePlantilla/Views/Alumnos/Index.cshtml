@@ -1,0 +1,24 @@
+﻿@model List<Alumno>
+<h1>Listado alumnos</h1>
+
+@if(Model!= null)
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Alumno</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Alumno alum in Model)
+            {
+                <tr>
+                    <td>@alum.Nombre</td>
+                    <td>
+                        <a asp-controller="alumnos" asp-action="detalles" asp-route-id="@alum.IdUsuario">Detalles</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
