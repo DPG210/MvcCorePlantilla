@@ -1,0 +1,65 @@
+﻿@model ResumenPlantilla
+@{
+    List<string> funcionesList = (List<string>)ViewData["funciones"];
+}
+
+<h1>Buscador</h1>
+<form method="post">
+    <label>Funcion</label>
+    <select name="funcion">
+        @foreach(string fun in funcionesList)
+            {
+                <option>@fun</option>
+            }
+        </select>
+        <button>Buscar</button>
+</form>
+
+    @if (Model != null)
+{
+    <ul>
+        <li>
+            Personas: @Model.Empleados
+        </li>
+        <li>
+            Maximo Salario: @Model.MaxSalario
+        </li>
+        <li>
+            Media Salarial: @Model.MedSalario
+        </li>
+    </ul>
+    @if (Model.Plantilla != null)
+    {
+        <table>
+            <theader>
+                <tr>
+                    <th>Hospital</th>
+                    <th>Sala</th>
+                    <th>Empleado</th>
+                    <th>Apellido</th>
+                    <th>Funcion</th>
+                    <th>Turno</th>
+                    <th>Salario</th>
+                </tr>
+            </theader>
+            <tbody>
+                @foreach(Trabajador pl in @Model.Plantilla)
+                {
+                    <tr>
+                        <td>@pl.CodHospital</td>
+                        <td>@pl.SalaCod</td>
+                        <td>@pl.EmpeladoNo</td>
+                        <td>@pl.Apellido</td>
+                        <td>@pl.Funcion</td>
+                        <td>@pl.T</td>
+                        <td>@pl.Salario</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h2 style="color:blue"> No existen empleados</h2>
+    }
+}

@@ -1,0 +1,20 @@
+﻿@model Trabajador
+<h1>Update</h1>
+
+<form method="post">
+    <label>Hospital Cod</label>
+    <input type="text" name="codhospital" value="@Model.CodHospital"/><br />
+    <label>Sala Cod</label>
+    <input type="text" name="salacod" value="@Model.SalaCod" /><br />
+    <label>Empelado Num</label>
+    <input type="text" name="empeladono" value="@Model.EmpeladoNo" readonly /><br />
+    <label>Apellido</label>
+    <input type="text" name="apellido" value="@Model.Apellido" /><br />
+    <label>Funcion</label>
+    <input type="text" name="funcion" value="@Model.Funcion" /><br />
+    <label>Turno</label>
+    <input type="text" name="t" value="@Model.T" /><br />
+    <label>Salario</label>
+    <input type="text" name="salario" value="@Model.Salario" /><br />
+    <button>Actualizar</button>
+</form>

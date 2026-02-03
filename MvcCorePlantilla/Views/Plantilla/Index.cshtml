@@ -1,0 +1,44 @@
+﻿@model List<Trabajador>
+
+
+<h1>Plantilla</h1>
+
+<a asp-controller="Plantilla" asp-action="Create" class="btn btn-info">Crear</a>
+
+
+@if (Model != null)
+    {
+        <table>
+            <theader>
+                <tr>
+                    <th>Hospital</th>
+                    <th>Sala</th>
+                    <th>Empleado</th>
+                    <th>Apellido</th>
+                    <th>Funcion</th>
+                    <th>Turno</th>
+                    <th>Salario</th>
+                </tr>
+            </theader>
+            <tbody>
+                @foreach(Trabajador pl in @Model)
+                {
+                    <tr>
+                        <td>@pl.CodHospital</td>
+                        <td>@pl.SalaCod</td>
+                        <td>@pl.EmpeladoNo</td>
+                        <td>@pl.Apellido</td>
+                        <td>@pl.Funcion</td>
+                        <td>@pl.T</td>
+                        <td>@pl.Salario</td>
+                        <td>
+                            <a asp-controller="Plantilla" asp-action="Edit" asp-route-id="@pl.EmpeladoNo">Update</a>
+                        </td>
+                        <td>
+                            <a asp-controller="Plantilla" asp-action="Delete" asp-route-id="@pl.EmpeladoNo">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
